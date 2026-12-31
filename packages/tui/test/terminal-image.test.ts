@@ -380,6 +380,30 @@ describe("detectCapabilities", () => {
 		});
 	});
 
+	it("enables images, truecolor, and hyperlinks for Witty", () => {
+		withEnv({ TERM_PROGRAM: "witty" }, () => {
+			assert.deepStrictEqual(detectCapabilities(), {
+				images: "kitty",
+				trueColor: true,
+				hyperlinks: true,
+			});
+		});
+		withEnv({ TERM: "xterm-witty" }, () => {
+			assert.deepStrictEqual(detectCapabilities(), {
+				images: "kitty",
+				trueColor: true,
+				hyperlinks: true,
+			});
+		});
+		withEnv({ TERM_PROGRAM: "witty", TMUX: "/tmp/tmux-1000/default,1234,0", TERM: "tmux-256color" }, () => {
+			assert.deepStrictEqual(detectCapabilities(() => true), {
+				images: null,
+				trueColor: false,
+				hyperlinks: true,
+			});
+		});
+	});
+
 	it("does not disable Ghostty images solely because cmux is present", () => {
 		withEnv({ TERM_PROGRAM: "ghostty", CMUX_WORKSPACE_ID: "workspace" }, () => {
 			const caps = detectCapabilities();

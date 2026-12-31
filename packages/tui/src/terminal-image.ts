@@ -114,6 +114,10 @@ function detectCapabilitiesFromEnvironment(tmuxForwardsHyperlink: () => boolean)
 		return { images: "kitty", trueColor: true, hyperlinks: true };
 	}
 
+	if (termProgram === "witty" || term === "xterm-witty") {
+		return { images: "kitty", trueColor: true, hyperlinks: true };
+	}
+
 	if (process.env.WEZTERM_PANE || termProgram === "wezterm") {
 		return { images: "kitty", trueColor: true, hyperlinks: true };
 	}
